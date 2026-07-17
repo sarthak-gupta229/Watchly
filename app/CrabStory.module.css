@@ -1,0 +1,208 @@
+.story {
+  height: 295svh;
+  border-bottom: 1px solid #b9b9b4;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, #e6e6e2 1px, transparent 1px),
+    linear-gradient(to bottom, #e6e6e2 1px, transparent 1px);
+  background-size: var(--unit) var(--unit);
+}
+.stage h2 {
+  font-size: var(--end, 6vw);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.stage h2 > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  will-change: transform, opacity;
+}
+.stage h2 > span::before {
+  content: attr(data-size);
+  color: var(--blue);
+  position: absolute;
+  bottom: 112%;
+  width: 100%;
+  height: 23px;
+  text-align: center;
+  font:
+    10px/1 var(--font-geist-mono),
+    monospace;
+  letter-spacing: 0;
+  opacity: var(--guide, 0);
+  pointer-events: none;
+  background:
+    linear-gradient(currentColor 0 0) center bottom 4px/100% 1px no-repeat,
+    linear-gradient(currentColor 0 0) left bottom/1px 9px no-repeat,
+    linear-gradient(currentColor 0 0) right bottom/1px 9px no-repeat;
+}
+.stage h2 > span:hover::before {
+  opacity: 0;
+}
+.stage p {
+  position: absolute;
+  bottom: 12%;
+  left: calc(2 * var(--unit));
+  width: 36%;
+  font-size: clamp(18px, 1.7vw, 34px);
+  line-height: 1.18;
+  letter-spacing: -0.018em;
+  opacity: var(--progress, 0);
+}
+.stage canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(27vw, 38svh);
+  aspect-ratio: 1;
+  touch-action: none;
+  user-select: none;
+  will-change: transform;
+  cursor: grab !important;
+}
+.stage canvas:active {
+  cursor: grabbing !important;
+}
+.stage canvas:focus-visible {
+  outline: 1px dashed var(--blue);
+}
+.mosaic {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 52%;
+  height: calc(4 * var(--unit));
+  pointer-events: none;
+}
+.mosaic i {
+  position: absolute;
+  width: var(--unit);
+  height: var(--unit);
+  box-shadow: inset 0 0 0 1px var(--blue);
+  --fill: clamp(
+    0%,
+    calc((var(--sweep, 0) * 1.3 - var(--column, 0)) * 333.333%),
+    100%
+  );
+  clip-path: inset(0 calc(100% - var(--fill)) 0 0);
+  background: var(--blue);
+}
+.mosaic i::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  rotate: var(--turn, 0deg);
+}
+.mosaic i:nth-child(3n + 2)::before {
+  background: var(--paper) url(/watchly/3.png) 65% 60%/190%;
+}
+.mosaic i:nth-child(3n)::before {
+  background: var(--paper) url(/watchly/5.png) 25% 40%/150%;
+}
+.mosaic i:nth-child(2) {
+  top: 25%;
+}
+.mosaic i:nth-child(3) {
+  top: 50%;
+  left: var(--unit);
+}
+.mosaic i:nth-child(4) {
+  top: 75%;
+  background: #c7d5ff;
+}
+.mosaic i:nth-child(5) {
+  left: calc(4 * var(--unit));
+  --turn: 90deg;
+}
+.mosaic i:nth-child(6) {
+  left: calc(7 * var(--unit));
+  top: 25%;
+  --turn: 180deg;
+}
+.mosaic i:nth-child(7) {
+  right: 0;
+}
+.mosaic i:nth-child(8) {
+  top: 25%;
+  right: var(--unit);
+}
+.mosaic i:nth-child(9) {
+  top: 25%;
+  right: 0;
+  --turn: 90deg;
+}
+.mosaic i:nth-child(10) {
+  top: 50%;
+  right: calc(2 * var(--unit));
+  background: #c7d5ff;
+}
+.mosaic i:nth-child(11) {
+  top: 75%;
+  right: var(--unit);
+  --turn: 180deg;
+}
+.mosaic i:nth-child(12) {
+  right: calc(4 * var(--unit));
+  top: 50%;
+}
+.story[data-static='true'] {
+  height: auto;
+}
+@media (max-width: 699px) {
+  .stage canvas {
+    width: min(46vw, 24svh);
+  }
+  .stage p {
+    left: 9%;
+    width: 82%;
+    bottom: 25%;
+    font-size: clamp(15px, min(4.6vw, 2.3svh), 22px);
+  }
+  .mosaic {
+    top: 44%;
+    height: min(var(--unit), 9svh);
+  }
+  .mosaic i {
+    height: 100%;
+  }
+  .mosaic i:nth-child(n) {
+    top: 0;
+  }
+  .mosaic i:nth-child(2),
+  .mosaic i:nth-child(4),
+  .mosaic i:nth-child(6),
+  .mosaic i:nth-child(n + 9) {
+    display: none;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (min-width: 700px) {
+  .stage p {
+    width: 56%;
+  }
+}
+@media (min-aspect-ratio: 2/1) {
+  .mosaic {
+    top: 46%;
+  }
+  .mosaic i:nth-child(6) {
+    display: none;
+  }
+  .stage p {
+    bottom: 6%;
+    font-size: 4svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story {
+    height: auto;
+  }
+}

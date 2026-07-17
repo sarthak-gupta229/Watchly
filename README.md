@@ -57,7 +57,7 @@ cloudinarysaas/
 │   │       └── route.ts          # GET — fetches all videos from DB
 │   ├── globals.css               # Global styles + light/dark theme rules
 │   ├── layout.tsx                # Root layout (ClerkProvider, fonts)
-│   └── page.tsx                  # Root redirect
+│   └── page.tsx                  # Public landing page
 ├── components/
 │   └── VideoCard.tsx             # Video card with preview, stats, download
 ├── prisma/
