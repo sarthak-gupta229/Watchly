@@ -1,0 +1,210 @@
+.auth {
+  --unit: calc(100vw / 19);
+  --blue: #0037ff;
+  --paper: #f5f5f2;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  display: grid;
+  grid-template-columns: 10fr 9fr;
+  min-height: 100svh;
+  color: #0d0d0d;
+  background: var(--paper);
+  font:
+    400 18px/1.25 Alliance,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  color-scheme: light;
+}
+.poster {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.scene {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: max(30px, var(--unit)) var(--unit) 0;
+}
+.scene h1 {
+  margin-left: var(--unit);
+  font-size: min(6.7vw, 12svh);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  z-index: 1;
+}
+.scene h1 > span {
+  display: block;
+  animation: enter 0.85s var(--ease) both;
+}
+.scene h1 > span + span {
+  color: var(--blue);
+  animation-delay: 0.1s;
+}
+.auth[data-mode='sign-up'] .scene h1 {
+  font-size: min(5.2vw, 10svh);
+}
+.art {
+  width: min(88%, 55svh);
+  aspect-ratio: 1;
+  align-self: center;
+  background: url(/watchly/auth.webp) left center/200% 100% no-repeat;
+  animation: arrive 1.1s var(--ease) both;
+  transition: rotate 0.7s var(--ease);
+}
+.auth[data-mode='sign-up'] .art {
+  background-position: right center;
+}
+.art:hover {
+  rotate: 5deg;
+}
+.tiles i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--unit);
+  height: var(--unit);
+  background: var(--blue);
+  animation: fill 0.65s 0.12s var(--ease) both;
+}
+.tiles i:nth-child(2) {
+  bottom: var(--unit);
+  background: var(--paper) url(/watchly/3.png) center/cover;
+  animation-delay: 0.25s;
+}
+.tiles i:nth-child(3) {
+  left: var(--unit);
+  background: var(--paper) url(/watchly/6.png) center/cover;
+  animation-delay: 0.37s;
+}
+.tiles i:nth-child(4) {
+  left: auto;
+  right: 0;
+  bottom: var(--unit);
+  animation-delay: 0.48s;
+}
+.tiles i:nth-child(5) {
+  left: auto;
+  right: 0;
+  bottom: calc(2 * var(--unit));
+  background: var(--paper) url(/watchly/5.png) center/cover;
+  animation-delay: 0.58s;
+}
+.panel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: calc(var(--unit) + 16px) 30px 26px;
+  background-color: var(--blue);
+  background-image:
+    linear-gradient(to right, #ffffff1c 1px, transparent 1px),
+    linear-gradient(to bottom, #ffffff1c 1px, transparent 1px);
+  background-size: var(--unit) var(--unit);
+}
+.switch {
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max(120px, calc(2 * var(--unit)));
+  height: var(--unit);
+  gap: 14px;
+  background: var(--paper);
+  color: var(--blue);
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.switch:hover {
+  background: #0d0d0d;
+  color: white;
+}
+.form {
+  width: min(100%, 430px);
+  min-width: 0;
+  animation: enter 0.85s 0.08s var(--ease) backwards;
+}
+.form input:focus-visible,
+.form button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(44px) rotate(-10deg) scale(0.9);
+  }
+}
+@keyframes fill {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@media (max-width: 850px) {
+  .auth {
+    --unit: calc(100vw / 8);
+    display: block;
+    position: relative;
+    background: var(--blue);
+  }
+  .auth .poster {
+    --unit: calc(100vw / 8);
+  }
+  .poster header {
+    width: 60%;
+  }
+  .scene {
+    display: grid;
+    grid-template-columns: 58% 42%;
+    padding: 0 5vw 0 var(--unit);
+    align-items: center;
+  }
+  .scene h1,
+  .auth[data-mode='sign-up'] .scene h1 {
+    margin: 0;
+    font-size: 10vw;
+  }
+  .auth[data-mode='sign-up'] .scene h1 {
+    font-size: 7.3vw;
+  }
+  .art {
+    width: 100%;
+  }
+  .tiles {
+    display: none;
+  }
+  .panel {
+    position: static;
+    padding: 32px 5vw 52px;
+  }
+  .switch {
+    height: var(--unit);
+    width: calc(3 * var(--unit));
+    background: var(--blue);
+    color: white;
+    font-size: 16px;
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .art:hover {
+    rotate: none;
+  }
+}

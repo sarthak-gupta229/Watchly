@@ -24,7 +24,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider>
+    <ClerkProvider
+      localization={{
+        signIn: {
+          start: {
+            title: 'Sign in to Watchly',
+            subtitle: 'Continue to your video library.',
+          },
+        },
+        signUp: {
+          start: {
+            title: 'Join Watchly',
+            subtitle: 'Create your account to get started.',
+          },
+        },
+      }}
+    >
       <html
         lang="en"
         className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}

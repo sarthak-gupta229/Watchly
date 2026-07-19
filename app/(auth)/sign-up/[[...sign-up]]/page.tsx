@@ -1,9 +1,7 @@
-import { SignUp } from '@clerk/nextjs';
+import AuthPage from '../../AuthPage';
+
+export const metadata = { title: 'Sign up | Watchly' };
 
 export default function Page() {
-  return (
-    <div className="min-h-screen flex items-center justify-center">
-      <SignUp />
-    </div>
-  );
+  return <AuthPage mode="sign-up" />;
 }
