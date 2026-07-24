@@ -1,4 +1,7 @@
 'use client';
+import s from '../studio.module.css';
+import { Intro, FilePicker } from '../StudioUI';
+import { ArrowUpRight } from 'lucide-react';
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useRouter } from 'next/navigation';
@@ -41,51 +44,53 @@ export default function VideoUpload() {
     }
   };
   return (
-    <div className="container mx-auto p-4">
-      <h1 className="text-2xl font-bold mb-4">Upload Video</h1>
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label className="label">
-            <span className="label-text">Title</span>
-          </label>
-          <input
-            type="text"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            className="input input-bordered w-full"
-            required
-          />
-        </div>
-        <div>
-          <label className="label">
-            <span className="label-text">Description</span>
-          </label>
-          <textarea
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            className="textarea textarea-bordered w-full"
-          />
-        </div>
-        <div>
-          <label className="label">
-            <span className="label-text">Video File</span>
-          </label>
-          <input
-            type="file"
-            accept="video/*"
+    <>
+      <Intro
+        title="Upload video"
+        detail="Add a video to your library. Compression starts automatically."
+        art="upload"
+      />
+      <form
+        onSubmit={handleSubmit}
+        className={s.editor}
+        aria-busy={isUploading}
+      >
+        <div className={s.pane}>
+          <h2>Video file</h2>
+          <FilePicker
+            kind="video"
+            file={file?.name}
+            busy={isUploading}
             onChange={(e) => setFile(e.target.files?.[0] || null)}
-            className="file-input file-input-bordered w-full"
-            required
           />
         </div>
-        <button
-          type="submit"
-          className="btn btn-primary"
-          disabled={isUploading}
-        >
-          {isUploading ? 'Uploading...' : 'Upload Video'}
-        </button>
+        <div className={s.pane}>
+          <h2>Video details</h2>
+          <label className={s.field}>
+            Title
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              required
+              placeholder="Give your video a title"
+            />
+          </label>
+          <label className={s.field}>
+            Description (optional)
+            <textarea
+              rows={4}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              placeholder="What’s in this video?"
+            />
+          </label>
+          <button type="submit" className={s.primary} disabled={isUploading}>
+            {isUploading ? 'Uploading…' : 'Upload video'}
+            <ArrowUpRight />
+          </button>
+        </div>
       </form>
-    </div>
+    </>
   );
 }
