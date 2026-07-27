@@ -1,165 +1,129 @@
-# Cloudinary Showcase (Watchly)
+<div align="center">
 
-A full-stack SaaS application for uploading, compressing, and streaming videos — powered by **Cloudinary**, **Next.js 16**, and **PostgreSQL**.
+<img src="./public/watchly/camera.webp" width="190" alt="Vintage film camera illustrated in cobalt blue and white">
 
----
+# Watchly
 
-## ✨ Features
+**Big videos. Small files.**
 
-- 🎬 **Video Upload** — Upload large videos (up to 100MB) with chunked streaming directly to Cloudinary
-- 🗜️ **Auto Compression** — Cloudinary processes videos asynchronously with `eager_async` transformations
-- 📊 **Compression Stats** — See original vs compressed size and compression percentage per video
-- 🖼️ **Social Share** — Generate optimized images for social media sharing
-- 🌗 **Dark / Light Mode** — Toggle with persistent preference via `localStorage`
-- 🔐 **Authentication** — Clerk-powered sign-in / sign-up with protected routes
-- 📱 **Responsive UI** — Sidebar drawer layout, works on mobile and desktop
+Upload videos, preview clips, and prepare images for social media.
 
----
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-0d0d0d?style=flat-square)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-0037ff?style=flat-square)](https://www.typescriptlang.org/)
+[![Cloudinary](https://img.shields.io/badge/Media-Cloudinary-0037ff?style=flat-square)](https://cloudinary.com/)
+[![License MIT](https://img.shields.io/badge/License-MIT-0d0d0d?style=flat-square)](./LICENSE)
 
-## 🧰 Tech Stack
+[Explore Watchly](#explore-watchly) · [Run locally](#run-locally) · [Architecture](#architecture) · [License](#license)
 
-| Layer | Technology |
-|---|---|
-| **Framework** | Next.js 16 (App Router) |
-| **Language** | TypeScript |
-| **Styling** | Tailwind CSS v4 + DaisyUI v5 |
-| **Auth** | Clerk (`@clerk/nextjs`) |
-| **Media Storage** | Cloudinary (`cloudinary` SDK + `next-cloudinary`) |
-| **Database** | PostgreSQL (via `pg`) |
-| **ORM** | Prisma v7 (`@prisma/client`) |
-| **HTTP Client** | Axios |
-| **Notifications** | react-hot-toast |
-| **Icons** | lucide-react |
-| **Date Formatting** | dayjs |
-| **File Size Formatting** | filesize |
+</div>
 
 ---
 
-## 📁 File Structure
+## Explore Watchly
 
-```
-cloudinarysaas/
-├── app/
-│   ├── (app)/                    # Protected app routes (authenticated)
-│   │   ├── layout.tsx            # Sidebar + Navbar layout with theme toggle
-│   │   ├── home/                 # Home page — video grid
-│   │   ├── video-upload/         # Video upload page
-│   │   └── social-share/        # Social share image generator
-│   ├── (auth)/                   # Public auth routes
-│   │   ├── sign-in/
-│   │   └── sign-up/
-│   ├── api/
-│   │   ├── video-upload/
-│   │   │   └── route.ts          # POST — streams video to Cloudinary
-│   │   ├── image-upload/
-│   │   │   └── route.ts          # POST — uploads image to Cloudinary
-│   │   └── videos/
-│   │       └── route.ts          # GET — fetches all videos from DB
-│   ├── globals.css               # Global styles + light/dark theme rules
-│   ├── layout.tsx                # Root layout (ClerkProvider, fonts)
-│   └── page.tsx                  # Public landing page
-├── components/
-│   └── VideoCard.tsx             # Video card with preview, stats, download
-├── prisma/
-│   ├── schema.prisma             # Database schema (Video model)
-│   └── migrations/               # Prisma migration history
-├── generated/
-│   └── prisma/                   # Auto-generated Prisma client
-├── lib/
-│   └── prisma.ts                 # Prisma client singleton
-├── proxy.ts                      # Clerk middleware (route protection)
-├── next.config.ts                # Next.js config (body size limits)
-├── prisma.config.ts              # Prisma config
-├── types.ts                      # Shared TypeScript types
-└── .env                          # Environment variables
+<p align="center">
+  <img src="./public/watchly/studio.webp" width="540" alt="A film reel, a rocket, and an instant camera representing the three workspace tools">
+</p>
+
+| Tool | What you can do | Access |
+| --- | --- | --- |
+| **[Video library](./app/(app)/home/page.tsx)** | Hover to preview a clip, check its duration and file sizes, or download a copy. | Public |
+| **[Video upload](./app/(app)/video-upload/page.tsx)** | Choose a video up to 70 MB, add a title and optional description, and start background MP4 processing. | Sign-in required |
+| **[Social share](./app/(app)/social-share/page.tsx)** | Choose from five image presets, preview the automatic crop, and download the result. | Sign-in required |
+
+The [landing page](./app/page.tsx) pairs a paper grid with cobalt illustrations. Hover over a word to measure it or drag the walking crab. The workspace supports light and dark themes and remembers your choice.
+
+> [!IMPORTANT]
+> **The library is shared.** Anyone can browse `/home` and read `/api/videos` without signing in. Only upload videos intended for public viewing.
+
+## Run locally
+
+Use Node.js 22.12+ on the 22.x line or Node.js 24 LTS, npm, a PostgreSQL database, and accounts with [Cloudinary](https://console.cloudinary.com/) and [Clerk](https://dashboard.clerk.com/).
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/sarthak-gupta229/Watchly.git
+cd Watchly
 ```
 
----
+### 2. Configure the environment
 
-## 🗄️ Database Schema
+Create `.env` in the project root. Use the same Cloudinary cloud name in both entries. Keep private keys out of variables prefixed with `NEXT_PUBLIC_`.
 
-```prisma
-model Video {
-  id             String   @id @default(cuid())
-  title          String
-  description    String?
-  publicId       String              // Cloudinary public ID
-  originalSize   String              // In bytes
-  compressedSize String              // In bytes
-  duration       Float               // In seconds
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
-}
-```
+```dotenv
+# PostgreSQL
+DATABASE_URL=postgresql://user:password@localhost:5432/watchly
 
----
-
-## ⚙️ Environment Variables
-
-Create a `.env` file at the root with the following:
-
-```env
 # Cloudinary
 CLOUDINARY_CLOUD_NAME=your_cloud_name
+NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=your_cloud_name
 CLOUDINARY_API_KEY=your_api_key
 CLOUDINARY_API_SECRET=your_api_secret
-NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=your_cloud_name
 
-# Database (PostgreSQL)
-DATABASE_URL=postgresql://user:password@host:5432/dbname
-
-# Clerk Authentication
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_...
-CLERK_SECRET_KEY=sk_...
+# Clerk
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_replace_me
+CLERK_SECRET_KEY=sk_test_replace_me
 NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
 NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up
+NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL=/home
+NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL=/home
 ```
 
----
-
-## 🚀 Getting Started
-
-### 1. Install dependencies
+### 3. Install, migrate, and start
 
 ```bash
-npm install
-```
-
-### 2. Set up the database
-
-```bash
+npm ci
 npx prisma migrate deploy
-```
-
-### 3. Run the development server
-
-```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Installation generates the Prisma client. The migration command applies the checked-in migrations to the database specified by `DATABASE_URL`.
 
----
+Open [Watchly](http://localhost:3000) to explore the landing page. Sign in and try [uploading a short video](http://localhost:3000/video-upload), then check the [library](http://localhost:3000/home) for the new entry.
 
-## 📡 API Routes
+## Architecture
 
-| Method | Route | Description |
-|---|---|---|
-| `POST` | `/api/video-upload` | Upload a video file to Cloudinary and save metadata to DB |
-| `POST` | `/api/image-upload` | Upload an image file to Cloudinary |
-| `GET` | `/api/videos` | Fetch all videos from the database |
+Next.js 16 and React 19 render the interface. Clerk handles authentication, Cloudinary hosts the media, and Prisma 7 stores video metadata in PostgreSQL. Tailwind CSS, DaisyUI, and CSS Modules provide the styling.
 
----
+| Endpoint | Access | Behavior |
+| --- | --- | --- |
+| [`GET /api/videos`](./app/api/videos/route.ts) | Public | Returns the shared library, newest uploads first. |
+| [`POST /api/video-upload`](./app/api/video-upload/route.ts) | Authenticated | Sends the video to Cloudinary, requests an optimized MP4, and saves its metadata. |
+| [`POST /api/image-upload`](./app/api/image-upload/route.ts) | Authenticated | Uploads an image and returns its Cloudinary public ID for cropping. |
 
-## 🔐 Route Protection
+> [!NOTE]
+> **Reading compression statistics** · Cloudinary processes the MP4 asynchronously. The upload route currently saves the initial upload byte count as `compressedSize`. The library can therefore show 0% savings even when the finished MP4 is smaller.
 
-All `/(app)/*` routes and `/api/*` routes (except `/api/videos`) are protected by Clerk middleware defined in [`proxy.ts`](./proxy.ts). Unauthenticated users are redirected to `/sign-in`.
+<details>
+<summary><strong>Social image dimensions</strong></summary>
 
----
+| Preset | Output size | Aspect ratio |
+| --- | ---: | ---: |
+| Instagram square | 1080 × 1080 | 1:1 |
+| Instagram portrait | 1080 × 1350 | 4:5 |
+| Twitter post | 1200 × 675 | 16:9 |
+| Twitter header | 1500 × 500 | 3:1 |
+| Facebook cover | 820 × 312 | 205:78 |
 
-## 📝 Implementation Notes
+</details>
 
-- **Large video uploads** use streaming (via Web `ReadableStream`) instead of buffering the entire file in memory, preventing OOM errors for files >10MB.
-- **Cloudinary transformations** use `eager_async: true` — videos are transcoded to optimised MP4 in the background after upload, not synchronously (required for files >~10MB).
-- The `next.config.ts` sets `experimental.proxyClientMaxBodySize: '100mb'` to allow large request bodies through Next.js 16's proxy layer.
-- Theme toggle persists via `localStorage` and applies `data-theme` on the `<html>` element to drive DaisyUI's full theming system.
+<details>
+<summary><strong>Development commands</strong></summary>
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run lint` | Run ESLint |
+| `npx tsc --noEmit` | Check TypeScript types |
+| `npx prisma generate` | Regenerate the client after schema changes |
+| `npm run build` | Create a production build |
+| `npm start` | Serve the production build |
+
+</details>
+
+## License
+
+Watchly’s source code is available under the [MIT License](./LICENSE) © 2026 Sarthak Gupta.
+
+The visual design draws on [tile.](https://www.tile.pt/). The bundled Alliance No. 2 font and third-party artwork remain subject to their respective owners’ terms.
