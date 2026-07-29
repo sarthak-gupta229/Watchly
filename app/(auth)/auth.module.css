@@ -208,3 +208,7 @@
     rotate: none;
   }
 }
+
+.form [data-clerk-dev-mode-notice] {
+  display: none;
+}
